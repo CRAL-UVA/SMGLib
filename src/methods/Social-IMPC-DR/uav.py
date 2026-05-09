@@ -7,7 +7,9 @@ class uav():
 
 
     # initialization
-    def __init__(self,index,ini_x,ini_v,target,ini_K=11):
+    def __init__(self,index,ini_x,ini_v,target,ini_K=11,
+                 cargo_type='equipment', time_to_expiry=300.0,
+                 patient_acuity='routine'):
         
         # the index of this agent 
         self.index=index
@@ -20,6 +22,20 @@ class uav():
 
         # target
         self.target=target.copy()
+
+        # ── Phase 2: cargo & priority attributes ──
+        self.cargo_type = cargo_type            # 'organ' | 'blood_product' | 'medication' | 'equipment'
+        self.time_to_expiry = float(time_to_expiry)  # steps remaining before cargo expires
+        self.patient_acuity = patient_acuity    # 'critical' | 'urgent' | 'routine'
+        self.tte_history = [float(time_to_expiry)]   # TTE recorded each animation frame
+
+        # ── Home pad (where this drone returns between trips) ──
+        # Stays None unless a lifecycle that needs it (e.g. round_trip /
+        # trajectory planner) stamps a real return point onto each drone
+        # in `_ensure_init`. The renderer skips drawing a home-pad marker
+        # when this is None, so one-way scenarios don't show a stray
+        # circle around `start`.
+        self.home_pad = None
 
         # current position
         self.p=ini_x.copy()

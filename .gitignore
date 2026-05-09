@@ -137,6 +137,11 @@ savefig/
 Trajectrory/
 path_deviation/
 
+# Local report helper script
+src/methods/Social-IMPC-DR/export_report_figures.py
+figures/
+main.tex
+
 # Generated data files (but allow logs folder)
 *.csv
 *.txt
@@ -145,13 +150,10 @@ path_deviation/
 !LICENSE.txt
 
 # Allow logs folder structure but ignore most animation/trajectory files
-# Keep only one example file in each subfolder
 !logs/
 !logs/*/
 !logs/*/animations/
 !logs/*/trajectories/
-logs/*/animations/*.gif
-!logs/*/animations/demo_*.gif
 logs/*/trajectories/*.csv
 !logs/*/trajectories/ttg_*.csv
 
